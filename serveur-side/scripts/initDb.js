@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { pool } from "../config/db.js";
-import { ensureUsersTable } from "../models/userModel.js";
+import { runMigrations } from "./migrate.js";
 import { ensureProductsTable } from "../models/productModel.js";
 import { ensureOrdersTable, ensureOrderItemsTable } from "../models/orderModel.js";
 import { ensureMessagesTable } from "../models/messageModel.js";
@@ -10,7 +10,7 @@ import { ensureMessagesTable } from "../models/messageModel.js";
  * Order matters: order_items has FKs to both orders and products.
  */
 export const initDb = async () => {
-  await ensureUsersTable();
+  await runMigrations();
   await ensureProductsTable();
   await ensureOrdersTable();
   await ensureOrderItemsTable(); // FK: order_items → orders + products

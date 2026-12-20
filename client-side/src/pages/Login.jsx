@@ -22,7 +22,7 @@ export default function Login() {
     setSubmitting(true)
     try {
       const user = await login(data.email, data.password)
-      const destination = user.role === 'admin' ? '/admin' : from
+      const destination = ['admin', 'super_admin'].includes(user.role) ? '/admin' : from
       navigate(destination, { replace: true })
     } catch (err) {
       setServerError(err.response?.data?.message || t('login.failed'))
@@ -98,7 +98,6 @@ export default function Login() {
               type="password"
               {...register('password', {
                 required: t('login.required'),
-                minLength: { value: 6, message: t('login.min6') },
               })}
               placeholder="••••••••"
               className={inputClass}

@@ -9,6 +9,7 @@ import {
   X,
   ShoppingBag,
   MessageSquare,
+  Users,
 } from 'lucide-react'
 import logo from '../assets/7titaaa_logo2.svg'
 import { useAuth } from '../context/AuthContext'
@@ -33,6 +34,7 @@ function AdminShell() {
     { to: '/admin/products', label: 'Products', icon: Package },
     { to: '/admin/orders', label: 'Orders', icon: ShoppingBag, count: counts.orders },
     { to: '/admin/messages', label: 'Messages', icon: MessageSquare, count: counts.messages },
+    { to: '/admin/users', label: 'Users', icon: Users },
     { to: '/admin/settings', label: 'Settings', icon: Settings },
   ]
 

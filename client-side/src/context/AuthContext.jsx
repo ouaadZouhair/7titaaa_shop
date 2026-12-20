@@ -50,8 +50,14 @@ export function AuthProvider({ children }) {
     await api.put('/auth/password', { currentPassword, newPassword })
   }
 
+  const refreshUser = async () => {
+    const { data } = await api.get('/auth/me')
+    setUser(data.user)
+    return data.user
+  }
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile, changePassword }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile, changePassword, refreshUser }}>
       {children}
     </AuthContext.Provider>
   )

@@ -1,7 +1,7 @@
 import multer from "multer";
 import crypto from "crypto";
 import path from "path";
-import supabase from "../config/supabase.js";
+import { getSupabaseClient } from "../config/supabase.js";
 
 const BUCKET = process.env.SUPABASE_BUCKET || "products";
 
@@ -28,6 +28,7 @@ export const upload = multer({
  * @returns {Promise<string>}          public URL
  */
 export async function uploadToSupabase(file) {
+  const supabase = getSupabaseClient();
   const ext = path.extname(file.originalname).toLowerCase() || ".jpg";
   const filename = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${ext}`;
 

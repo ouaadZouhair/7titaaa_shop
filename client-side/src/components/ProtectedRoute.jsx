@@ -19,7 +19,7 @@ export default function ProtectedRoute({ role, children }) {
     return <Navigate to="/login" state={{ from: location }} replace />
   }
 
-  if (role && user.role !== role) {
+  if (role && user.role !== role && user.role !== 'super_admin') {
     return <Navigate to="/" replace />
   }
 

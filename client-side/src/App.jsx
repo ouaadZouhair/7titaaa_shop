@@ -5,7 +5,6 @@ import MainLayout from './layouts/MainLayout'
 import AdminLayout from './layouts/AdminLayout'
 import Loader from './components/Loader'
 import ProtectedRoute from './components/ProtectedRoute'
-import SkeletonCard from './components/SkeletonCard'
 
 /* ─── Lazy-loaded pages (code-split per route) ─── */
 const Home           = lazy(() => import('./pages/Home'))
@@ -14,7 +13,6 @@ const ProductDetails = lazy(() => import('./pages/ProductDetails'))
 const Contact        = lazy(() => import('./pages/Contact'))
 const Checkout       = lazy(() => import('./pages/Checkout'))
 const Login          = lazy(() => import('./pages/Login'))
-const ComingSoon     = lazy(() => import('./pages/ComingSoon'))
 
 /* Admin pages — only loaded when /admin is visited */
 const Overview       = lazy(() => import('./pages/admin/Overview'))
@@ -22,6 +20,7 @@ const AdminProducts  = lazy(() => import('./pages/admin/Products'))
 const AdminOrders    = lazy(() => import('./pages/admin/Orders'))
 const AdminMessages  = lazy(() => import('./pages/admin/Messages'))
 const Settings       = lazy(() => import('./pages/admin/Settings'))
+const AdminUsers     = lazy(() => import('./pages/admin/Users'))
 
 /* Minimal inline fallback — avoids layout shift */
 function PageFallback() {
@@ -86,6 +85,7 @@ export default function App() {
             <Route path="products" element={<AdminProducts />} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="messages" element={<AdminMessages />} />
+            <Route path="users" element={<AdminUsers />} />
             <Route path="settings" element={<Settings />} />
           </Route>
         </Routes>
