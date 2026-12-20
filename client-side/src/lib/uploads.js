@@ -18,3 +18,12 @@ export async function uploadImage(file) {
   })
   return data.url
 }
+
+export async function uploadImages(files) {
+  const formData = new FormData()
+  for (const file of files) formData.append('files', file)
+  const { data } = await api.post('/uploads', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+  return data.urls
+}

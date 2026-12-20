@@ -161,14 +161,22 @@ npm run dev            # http://localhost:5173
 
 ---
 
-## Known limitation: image uploads
+## Image uploads
 
-The `/api/uploads` route writes to local disk. Vercel's serverless filesystem
-is read-only except `/tmp`, which is wiped between invocations — **uploaded
-images won't persist in production.** This was intentionally left for later.
+The authenticated `/api/uploads` endpoint stores product images in the Supabase
+Storage `products` bucket. It validates image bytes, applies EXIF orientation,
+resizes within 1600 × 1600, and stores an optimized WebP with a unique `.webp`
+filename. Existing image URLs remain unchanged and their stored objects are not
+removed. The single-file `file` request and `{ url }` response stay compatible
+with the product editor. Multiple images use repeated `files` fields and return
+`{ urls }`.
 
-To make uploads work, switch `serveur-side/middleware/upload.js` to use
-**Supabase Storage** (upload the file to a bucket, store the returned public URL
-in the DB). The frontend already stores absolute URLs fine
-(`resolveImageUrl` in `client-side/src/lib/uploads.js` passes through `http(s)`
-URLs unchanged).
+Defaults are 5 MB per file, 10 images per multi-file request, 40 million decoded
+pixels per image, and WebP quality 80. Configure these backend environment
+variables as needed: `UPLOAD_MAX_FILE_SIZE_MB`, `UPLOAD_MAX_FILES`,
+`UPLOAD_MAX_CONCURRENT_REQUESTS`,
+`IMAGE_MAX_PIXELS`, `IMAGE_MAX_WIDTH`, `IMAGE_MAX_HEIGHT`, `IMAGE_WEBP_QUALITY`,
+and `IMAGE_PROCESSING_CONCURRENCY`. Dimensions are capped at 4096 pixels, pixel
+limits at 100 million, and processing concurrency at four libvips threads.
+Use the existing frontend `uploadImage(file)` helper for a single image or
+`uploadImages(files)` for a multi-image request.

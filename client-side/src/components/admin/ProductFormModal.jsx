@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { categories, sizes, types } from '../../data/products'
 import { motion, AnimatePresence } from 'motion/react'
 import { X, Upload, Plus, Trash2, Loader2, ImagePlus } from 'lucide-react'
-import { uploadImage, resolveImageUrl } from '../../lib/uploads'
+import { uploadImage, uploadImages, resolveImageUrl } from '../../lib/uploads'
 
 const emptyProduct = {
   name: '',
@@ -97,12 +97,13 @@ function ProductForm({ initial, onClose, onSubmit, submitting }) {
     setError('')
     setExtraUploading(true)
     try {
-      const uploaded = []
-      for (const file of files) {
-        const url = await uploadImage(file)
-        uploaded.push(url)
+      // Send bounded batches; append each successful batch immediately so a
+      // later failed batch does not hide images that were already uploaded.
+      const batchSize = 10
+      for (let start = 0; start < files.length; start += batchSize) {
+        const uploaded = await uploadImages(files.slice(start, start + batchSize))
+        setForm(current => ({ ...current, images: [...(current.images || []), ...uploaded] }))
       }
-      update('images', [...(form.images || []), ...uploaded])
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Failed to upload image')
     } finally {
